@@ -1,0 +1,68 @@
+
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+using namespace std;
+
+int main() {
+    srand(time(NULL));
+
+    int n, buscado;
+    int a[100];
+
+    cout << "ALGORITMO DE LAS VEGAS\n";
+
+    cout << "Ingrese cantidad de elementos: ";
+    cin >> n;
+
+    if (n < 1 || n > 100) {
+        cout << "Cantidad no valida";
+        return 0;
+    }
+
+    for (int i = 0; i < n; i++) {
+        cout << "Ingrese elemento " << i + 1 << ": ";
+        cin >> a[i];
+    }
+
+    cout << "Ingrese numero a buscar: ";
+    cin >> buscado;
+
+    int posiciones[100];
+
+    // Inicializar posiciones
+    for (int i = 0; i < n; i++) {
+        posiciones[i] = i;
+    }
+
+    // Mezclar aleatoriamente
+    for (int i = n - 1; i > 0; i--) {
+        int j = rand() % (i + 1);
+
+        int aux = posiciones[i];
+        posiciones[i] = posiciones[j];
+        posiciones[j] = aux;
+    }
+
+    // Buscar el elemento
+    bool encontrado = false;
+
+    for (int i = 0; i < n; i++) {
+        int pos = posiciones[i];
+
+        cout << "Revisando posicion: " << pos << endl;
+
+        if (a[pos] == buscado) {
+            cout << "\nElemento encontrado: " << buscado;
+            cout << "\nPosicion: " << pos << endl;
+            encontrado = true;
+            break;
+        }
+    }
+
+    if (!encontrado) {
+        cout << "\nEl elemento no existe." << endl;
+    }
+
+    return 0;
+}
