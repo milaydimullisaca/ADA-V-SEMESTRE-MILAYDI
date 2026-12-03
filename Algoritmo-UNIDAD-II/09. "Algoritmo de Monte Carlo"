@@ -1,0 +1,46 @@
+
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+using namespace std;
+
+int main() {
+    srand(time(NULL));
+
+    int n;
+    int dentro = 0;
+
+    cout << "ALGORITMO MONTE CARLO\n";
+    cout << "Cantidad de puntos aleatorios: ";
+    cin >> n;
+
+    if (n <= 0) {
+        cout << "Cantidad no valida";
+        return 0;
+    }
+
+    for (int i = 0; i < n; i++) {
+
+        // Generar coordenadas aleatorias
+        double x = (double)rand() / RAND_MAX;
+        double y = (double)rand() / RAND_MAX;
+
+        // Comprobar si esta dentro del circulo
+        if (x * x + y * y <= 1) {
+            dentro++;
+        }
+    }
+
+    // Estimar PI
+    double pi = 4.0 * dentro / n;
+
+    cout << "\nPuntos dentro del circulo: "
+         << dentro << endl;
+
+    cout << "Valor estimado de PI: "
+         << pi << endl;
+
+    cout << "Valor real aproximado: 3.141592" << endl;
+
+    return 0;
+}
