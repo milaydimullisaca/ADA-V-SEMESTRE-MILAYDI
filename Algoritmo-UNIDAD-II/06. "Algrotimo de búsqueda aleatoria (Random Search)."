@@ -1,0 +1,66 @@
+
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+using namespace std;
+
+int busquedaProbabilistica(int a[], int n, int buscado) {
+
+    int intentos = 0;
+    int maxIntentos = n * 10;
+
+    while (intentos < maxIntentos) {
+
+        // Seleccionar una posicion aleatoria
+        int posicion = rand() % n;
+
+        intentos++;
+
+        cout << "Intento " << intentos
+             << ": posicion " << posicion << endl;
+
+        // Comparar con el elemento buscado
+        if (a[posicion] == buscado) {
+            cout << "\nElemento encontrado." << endl;
+            cout << "Posicion: " << posicion << endl;
+            cout << "Intentos: " << intentos << endl;
+
+            return posicion;
+        }
+    }
+
+    cout << "\nNo se encontro el elemento." << endl;
+    cout << "Se alcanzo el limite de intentos." << endl;
+
+    return -1;
+}
+
+int main() {
+
+    srand(time(NULL));
+
+    int n, buscado;
+
+    cout << "BUSQUEDA PROBABILISTICA\n";
+    cout << "Ingrese cantidad de elementos: ";
+    cin >> n;
+
+    int a[100];
+
+    if (n < 1 || n > 100) {
+        cout << "Cantidad no valida.\n";
+        return 0;
+    }
+
+    for (int i = 0; i < n; i++) {
+        cout << "Ingrese elemento " << i + 1 << ": ";
+        cin >> a[i];
+    }
+
+    cout << "\nIngrese numero a buscar: ";
+    cin >> buscado;
+
+    busquedaProbabilistica(a, n, buscado);
+
+    return 0;
+}
