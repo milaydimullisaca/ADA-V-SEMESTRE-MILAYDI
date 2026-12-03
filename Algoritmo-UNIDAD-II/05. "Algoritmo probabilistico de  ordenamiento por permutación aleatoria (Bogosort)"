@@ -1,0 +1,71 @@
+
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+using namespace std;
+
+// Comprobar si el arreglo esta ordenado
+bool estaOrdenado(int a[], int n) {
+    for (int i = 0; i < n - 1; i++) {
+        if (a[i] > a[i + 1]) {
+            return false;
+        }
+    }
+    return true;
+}
+
+// Mezclar elementos aleatoriamente
+void mezclar(int a[], int n) {
+    for (int i = 0; i < n; i++) {
+        int j = rand() % n;
+
+        int aux = a[i];
+        a[i] = a[j];
+        a[j] = aux;
+    }
+}
+
+// Algoritmo Bogosort
+void ordenamientoProbabilistico(int a[], int n) {
+    int intentos = 0;
+
+    while (!estaOrdenado(a, n)) {
+        mezclar(a, n);
+        intentos++;
+    }
+
+    cout << "\nNumero de intentos: " << intentos << endl;
+}
+
+int main() {
+    srand(time(NULL));
+
+    int n;
+
+    cout << "ORDENAMIENTO PROBABILISTICO\n";
+    cout << "Ingrese cantidad de elementos: ";
+    cin >> n;
+
+    int a[100];
+
+    if (n < 1 || n > 100) {
+        cout << "Cantidad no valida.\n";
+        return 0;
+    }
+
+    for (int i = 0; i < n; i++) {
+        cout << "Ingrese elemento " << i + 1 << ": ";
+        cin >> a[i];
+    }
+
+    ordenamientoProbabilistico(a, n);
+
+    cout << "\nArreglo ordenado: ";
+    for (int i = 0; i < n; i++) {
+        cout << a[i] << " ";
+    }
+
+    cout << endl;
+
+    return 0;
+}
