@@ -1,0 +1,23 @@
+name: una_safe
+description: Navegacion y gestion de emergencias en el campus (proyecto academico).
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_map: any
+  latlong2: any
+  http: any
+  url_launcher: any
+  firebase_core: any
+  firebase_auth: any
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/campus.json
+    - assets/logo.png

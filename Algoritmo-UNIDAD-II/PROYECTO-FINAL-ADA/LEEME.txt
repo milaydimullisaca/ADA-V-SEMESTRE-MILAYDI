@@ -1,0 +1,11 @@
+UNA SAFE
+
+Si ya tienes la carpeta funcionando: copia estos archivos encima y ejecuta
+"flutter pub get" y luego "flutter run".
+
+Si es una carpeta nueva:
+1. Copia google-services.json en la carpeta config.
+2. Conecta el celular (Depuracion USB).
+3. Doble clic en EJECUTAR.bat
+
+Mapa: (c) colaboradores de OpenStreetMap (ODbL). Datos sin verificar en campo.
